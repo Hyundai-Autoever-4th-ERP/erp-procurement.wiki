@@ -23,8 +23,12 @@ DRAFT, CONFIRMED → CANCELLED(취소)
 ### 기술 정리
 - [[동시성 문제와 해결]]: 갱신 손실, 확인 후 실행, 초과 판매, 중복 처리, 데드락과 해결 방법
 
-### 설계 결정
-- (예정)
+### 발주 수정 시 단가 기준
 
-### 트러블슈팅
-- (예정)
+발주에 이미 있던 품번은 작성 시 저장한 이름과 단가를 유지한다. 수량을 바꿀 때마다 현재 단가를 적용하면 기존 발주 금액까지 의도치 않게 달라질 수 있다. 새로 추가한 품번만 Item에 조회한다.
+
+### 품목 추가가 실패할 때
+
+새 품번이 404라면 등록 여부와 대소문자를 확인한다. 409라면 사용 중단 여부를 확인한다. 수정 요청에 품목 목록을 포함하면 전체를 교체하므로 유지할 줄도 함께 보낸다.
+
+[발주 처리 코드](https://github.com/Hyundai-Autoever-4th-ERP/erp-procurement/blob/develop/src/main/java/erp/procurement/purchaseorder/PurchaseOrderService.java) · [개발 서버 명세](https://cog-erp.duckdns.org/docs/procurement)
